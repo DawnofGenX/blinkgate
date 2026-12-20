@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self'">
+  <meta name="color-scheme" content="dark">
+  <title>BlinkGate</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app" data-view="idle" data-state="idle">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        <span class="brand-name">BlinkGate</span>
+      </div>
+      <div class="privacy-chip" id="privacy-chip">on-device</div>
+    </header>
+
+    <!-- idle -->
+    <section id="view-idle" class="view">
+      <div class="eyebrow">HANDS-FREE APPROVAL</div>
+      <h1 class="display">Ready when your<br>agent asks.</h1>
+      <p class="lede">BlinkGate slides in here when an AI agent wants to run something that needs your OK. Approve with <strong>two quick blinks</strong>. Deny with a long blink.</p>
+      <div class="hint-card">
+        <div class="hint-row"><span class="kbd">Enter</span><span>Approve with keyboard (fallback)</span></div>
+        <div class="hint-row"><span class="kbd">Esc</span><span>Deny with keyboard (fallback)</span></div>
+      </div>
+      <p class="fineprint" id="idle-version">Local approval gate for AI agents.</p>
+    </section>
+
+    <!-- first-run consent -->
+    <section id="view-consent" class="view" hidden>
+      <div class="eyebrow">FIRST-RUN CONSENT</div>
+      <h1 class="display">Your camera.<br>Your call.</h1>
+      <p class="lede">BlinkGate turns on your webcam <strong>only while an approval is pending</strong>, so you can approve with a glance instead of a click.</p>
+      <ul class="consent-list">
+        <li><strong>On-device processing.</strong> Face landmarks and blink detection run locally through the Presage SmartSpectra SDK. BlinkGate never saves or uploads your video or images.</li>
+        <li><strong>No recordings.</strong> Frames are processed in memory and discarded. Only a small local text log is kept: the action, approve/deny, and time.</li>
+        <li><strong>SDK telemetry off.</strong> SmartSpectra telemetry is explicitly disabled.</li>
+        <li><strong>Camera only during a request.</strong> It is released and the indicator turns off the moment you decide.</li>
+        <li><strong>Keyboard always works.</strong> <span class="kbd">Enter</span> approves, <span class="kbd">Esc</span> denies.</li>
+        <li><strong>Not a medical or security device.</strong> It is an input gesture, not a diagnosis or liveness check.</li>
+      </ul>
+      <div class="btn-row">
+        <button id="btn-consent-allow" class="btn btn-primary" type="button">Allow camera &amp; continue</button>
+        <button id="btn-consent-deny" class="btn btn-ghost" type="button">Deny</button>
+      </div>
+      <p class="fineprint" id="consent-request-line"></p>
+    </section>
+
+    <!-- pending request -->
+    <section id="view-request" class="view" hidden>
+      <div class="eyebrow" id="req-eyebrow">AGENT REQUESTS APPROVAL</div>
+
+      <div class="action-card">
+        <div class="action-text" id="action-text">—</div>
+        <div class="action-detail" id="action-detail" hidden></div>
+      </div>
+
+      <div class="stage">
+        <div class="camera-wrap" id="camera-wrap">
+          <video id="preview" muted playsinline></video>
+          <div class="camera-fallback" id="camera-fallback" aria-hidden="true"><span>CAMERA</span></div>
+          <div class="camera-ring" id="camera-ring" aria-hidden="true"></div>
+          <div class="camera-badge" id="camera-badge">OFF</div>
+        </div>
+
+        <div class="gesture">
+          <div class="status-line" id="status-line" role="status" aria-live="polite">Waiting for your face…</div>
+          <div class="sub-line" id="sub-line">Center your face and hold still</div>
+          <div class="blink-dots" aria-hidden="true">
+            <span class="dot" id="dot-1"></span>
+            <span class="dot" id="dot-2"></span>
+          </div>
+          <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="timer-line"><span id="timer-line">Waiting for face</span><span id="timer-remaining"></span></div>
+        </div>
+      </div>
+
+      <div class="result-badge" id="result-badge" hidden></div>
+
+      <div class="legend" aria-hidden="true">
+        <span class="legend-item"><i class="glyph short"></i>2 short blinks <b>approve</b></span>
+        <span class="legend-item"><i class="glyph long"></i>1 long blink <b>deny</b></span>
+        <span class="legend-item"><i class="glyph clock"></i>no answer <b>deny</b></span>
+      </div>
+
+      <div class="mock-controls" id="mock-controls" hidden>
+        <button class="btn btn-small" id="mock-double" type="button">Simulate double blink</button>
+        <button class="btn btn-small" id="mock-long" type="button">Simulate long blink</button>
+        <button class="btn btn-small" id="mock-loss" type="button">Lose face</button>
+      </div>
+
+      <div class="fallback">
+        <span><span class="kbd">Enter</span> approve</span>
+        <span><span class="kbd">Esc</span> deny</span>
+      </div>
+      <div class="privacy-footer">Camera on only during a pending decision · on-device · telemetry off · no recording</div>
+    </section>
+  </main>
+
+  <script src="../dist/renderer.bundle.js"></script>
+</body>
+</html>

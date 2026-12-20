@@ -1,0 +1,26 @@
+{
+  "name": "blinkgate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BlinkGate — a hands-free double-blink approval gate for AI agent actions, built with the Presage SmartSpectra SDK.",
+  "main": "main.js",
+  "scripts": {
+    "build": "esbuild renderer/renderer.js --bundle --outfile=dist/renderer.bundle.js --platform=browser --format=iife --log-level=warning",
+    "start": "npm run build && electron .",
+    "start:mock": "npm run build && BLINKGATE_MOCK=1 electron .",
+    "test": "node --test test/*.test.js",
+    "test:pi": "node scripts/verify-pi-extension.js",
+    "test:all": "npm test && npm run test:pi && npm run e2e",
+    "e2e": "npm run build && BLINKGATE_E2E=1 xvfb-run -a electron . --no-sandbox",
+    "ask": "node bin/blinkgate.js ask",
+    "status": "node bin/blinkgate.js status",
+    "log": "node bin/blinkgate.js log"
+  },
+  "dependencies": {
+    "@smartspectra/node-sdk": "latest"
+  },
+  "devDependencies": {
+    "electron": "43.8.1",
+    "esbuild": "^0.25.0"
+  }
+}
