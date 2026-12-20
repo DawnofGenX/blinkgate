@@ -378,8 +378,13 @@ async function runE2e() {
     const r5 = await postAsk({ action: '' }, 2000);
     record('empty_action_rejected', r5.status === 400, r5.body);
 
-    await new Promise((r) => setTimeout(r, 250));
-    const auditRows = audit.recent(10);
+    let auditRows = [];
+    const auditWaitStart = Date.now();
+    while (Date.now() - auditWaitStart < 1500) {
+      auditRows = audit.recent(10);
+      if (auditRows.length >= 4) break;
+      await new Promise((r) => setTimeout(r, 50));
+    }
     record('audit_logged_decisions', auditRows.length === 4 && auditRows.every((e) => !('frames' in e) && typeof e.decision === 'string'), auditRows.map((e) => `${e.decision}:${e.reason}`));
 
     const failed = checks.filter((c) => !c.ok);
