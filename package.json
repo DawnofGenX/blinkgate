@@ -3,6 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "description": "BlinkGate — a hands-free double-blink approval gate for AI agent actions, built with the Presage SmartSpectra SDK.",
+  "author": "Priyansh Kansara",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DawnofGenX/blinkgate.git"
+  },
   "main": "main.js",
   "scripts": {
     "build": "esbuild renderer/renderer.js --bundle --outfile=dist/renderer.bundle.js --platform=browser --format=iife --log-level=warning",

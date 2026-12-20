@@ -134,11 +134,16 @@ class BlinkMachine {
     if (facePresent) {
       if (frame.closed === true) {
         closed = true;
-      } else if (frame.sdkBlink === true) {
-        closed = true;
       } else if (Number.isFinite(frame.ear)) {
         const threshold = Math.max(c.earFloor, (this.baselineEar ?? frame.ear) * c.earClosedRatio);
         closed = frame.ear < threshold;
+        // The SDK blink flag corroborates a closure, but it must not create a
+        // false "long blink" if it is ever sticky while the EAR is clearly open.
+        if (!closed && frame.sdkBlink === true && frame.ear < (this.baselineEar ?? frame.ear) * 0.85) {
+          closed = true;
+        }
+      } else if (frame.sdkBlink === true) {
+        closed = true;
       }
     }
 

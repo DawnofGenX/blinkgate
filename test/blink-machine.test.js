@@ -246,6 +246,15 @@ test('keyboard fallback can approve or deny at any time and is final', () => {
   assert.equal(d.decision.reason, 'keyboard_deny');
 });
 
+test('a sticky SDK blink flag does not fake a long blink while EAR is clearly open', () => {
+  const m = new BlinkMachine({ timeoutMs: 8000 });
+  m.start('sticky', 0);
+  const snap = run(m, 0, 3000, () => ({ facePresent: true, faceStable: true, ear: 0.31, sdkBlink: true }));
+  assert.equal(snap.phase, 'armed');
+  assert.equal(snap.decision, null);
+  assert.equal(snap.pendingBlink, false);
+});
+
 test('defaults are sane', () => {
   assert.equal(DEFAULTS.faceStableMs, 800);
   assert.equal(DEFAULTS.longBlinkMs, 900);

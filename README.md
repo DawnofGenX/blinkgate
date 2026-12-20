@@ -173,14 +173,14 @@ Verified without needing Pi installed: `npm run test:pi` bundles the extension, 
 ## Verification
 
 ```bash
-npm test        # 28 unit tests: EAR, blink state machine, HTTP server, audit, config
+npm test        # 29 unit tests: EAR, blink state machine, HTTP server, audit, config
 npm run test:pi # Pi extension gate paths against the real server
 npm run e2e     # Electron under Xvfb: consent-free mock flows, real HTTP + overlay + audit
 ```
 
 What is covered:
 
-- **28/28 unit tests pass:** landmark EAR math, double-blink approval with durations/gap, long-blink deny, single-blink/window expiry, timeout with no face, face-loss reset, too-fast/slow/gap-too-long gesture handling, keyboard override finality, HTTP validation/origin/timeout/token checks, audit-log permissions, config key/consent storage.
+- **29/29 unit tests pass:** landmark EAR math, double-blink approval with durations/gap, long-blink deny, single-blink/window expiry, timeout with no face, face-loss reset, too-fast/slow/gap-too-long gesture handling, keyboard override finality, HTTP validation/origin/timeout/token checks, audit-log permissions, config key/consent storage.
 - **6/6 E2E checks pass** under `xvfb-run` + Electron 43.8.1: double blink → approve (`blinks:[132,132], gapMs:231`), long blink → deny, timeout → deny, window expiry → deny, empty action rejected, audit log contains 4 decision entries with no frame data.
 - **Pi extension checks pass:** safe commands ungated, risky approved allowed, risky denied blocked, unreachable blocked (fail closed), explicit fail-open allowed.
 - **CLI checks pass:** `status`, `ask` exit codes 0/1/2, `--json`, `set-key` (0600 config), `consent reset`, `log`.
